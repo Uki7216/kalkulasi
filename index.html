@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Sederhana</title>
+  <style>
+   body {
+  background: #222; /* ubah warna latar belakang */
+  color: #fff;       /* ubah warna teks */
+}
+
+.kalkulator {
+  background: #333;  /* ubah warna kotak kalkulator */
+}
+button {
+  background: #28a745;   /* hijau */
+}
+button:hover {
+  background: #218838;   /* hijau lebih gelap saat hover */
+}
+<style>
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .kalkulator {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    width: 250px;
+  }
+
+  #layar {
+    width: 100%;
+    height: 50px;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-align: right;
+    padding: 10px;
+    border: none;
+    background: #000;
+    color: #0f0;
+    border-radius: 5px;
+  }
+
+  .tombol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    background: #444;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #666;
+  }
+</style>
+
+  </style>
+</head>
+<body>
+
+  <body>
+  <div class="kalkulator">
+    <input type="text" id="layar" disabled>
+    <div class="tombol">
+      <button onclick="tekan('7')">7</button>
+      <button onclick="tekan('8')">8</button>
+      <button onclick="tekan('9')">9</button>
+      <button onclick="tekan('/')">÷</button>
+
+      <button onclick="tekan('4')">4</button>
+      <button onclick="tekan('5')">5</button>
+      <button onclick="tekan('6')">6</button>
+      <button onclick="tekan('*')">×</button>
+
+      <button onclick="tekan('1')">1</button>
+      <button onclick="tekan('2')">2</button>
+      <button onclick="tekan('3')">3</button>
+      <button onclick="tekan('-')">−</button>
+
+      <button onclick="tekan('0')">0</button>
+      <button onclick="tekan('.')">.</button>
+      <button onclick="hitung()">=</button>
+      <button onclick="tekan('+')">+</button>
+
+      <button onclick="hapus()" style="grid-column: span 4;">C</button>
+    </div>
+  </div>
+
+  <script>
+    function tekan(nilai) {
+      document.getElementById("layar").value += nilai;
+    }
+
+    function hitung() {
+      try {
+        document.getElementById("layar").value = eval(document.getElementById("layar").value);
+      } catch (e) {
+        document.getElementById("layar").value = "Error";
+      }
+    }
+
+    function hapus() {
+      document.getElementById("layar").value = "";
+    }
+  </script>
+</body>
+
